@@ -43,11 +43,11 @@ Tags `<data>` with attribute `name` containing markers `p1...pN` are part of one
 
 ## Creating a translation
 
-To create a translation you need a reference file with neutral language (English), from which the structure of the new file will be taken. The reference file must be cloned from [Aya repo](https://github.com/7room/aya).
+To create a translation, you need a reference file in the neutral language (English), from which the structure of the new file will be taken. The reference file must be cloned from [Aya repo](https://github.com/7room/aya).
 
 The translation process is to assign a new value to the `<value>` tag within the `<data>` tag. You should not change the value of the attribute `name`.
 
-The simplest translation algorithm is to create a copy of the reference `.resx` file, rename it into a file with the appropriate language ID and replace the reference lines with translated ones. 
+The simplest translation algorithm is to create a copy of the reference `.resx` file, rename it into a file with the appropriate language ID and replace the reference lines with the translated ones. 
 
 > Although the above described algorithm is a trivial one, we recommend using [Resx Resource Manager](https://github.com/tom-englert/ResXResourceManager) to make the translation process more convenient. 
 
@@ -55,22 +55,22 @@ Once the translation is complete, you will need to make a pull request with your
 
 ## Editing an existing translation
 
-Similarly, you can use the above technique to modify existing `.resx` files, including the reference one.
+Similarly, you can use the above technique to modify the existing `.resx` files, including the reference one.
 
-If you noticed a typo in the text or know how best to paraphrase a sentence, feel free to edit the English reference file and send us a pull request.
+If you noticed a typo in the text or know how to best paraphrase a sentence, feel free to edit the English reference file and send us a pull request.
 
 ## Testing a translation
 
-This part is a tricky one. To test your translation you need a compiler of a `.resx` file to a satellite assembly. The satellite assembly must be placed in the `xx-XX` subfolder of Aya installation folder, where `xx-XX` is your language ID. 
+This part is a tricky one. To test your translation you need a compiler of `.resx` files into satellite assembly. The satellite assembly must be placed in the `xx-XX` subfolder of Aya installation folder, where `xx-XX` is your language ID. 
 
 We recommend using a tool called [Resxul](https://github.com/paulem/resxul). Get the installer [here](https://github.com/paulem/resxul/releases/latest), install it and select `Aya` profile. Next, select your `.resx` file (make sure that the file name contains the correct language ID). Compile the assembly and copy it to the corresponding folder.
 
 After launching Aya, select the desired language and make sure that all the strings are displayed as expected. If the strings are too long, try to rephrase them, recompile the satellite assembly and check again. If you are unable to rephrase a sentence and the UI does not allow you to fit a line of larger size, please [create an issue](https://github.com/7room/aya/issues/new/choose) and we'll look at how to improve Aya in this particular case.
 
-> If you use Resxul, you can skip the step of copying the assembly to the folder and choosing the language in Aya. Simply specify the path to Aya in Resxul and select "Automatically start application after compilation" option.
+> If you are using Resxul, you can skip the step of copying the assembly to the folder and choosing the language in Aya. Simply specify the path to Aya in Resxul and select "Automatically start application after compilation" option.
 
 > More information about Resxul can be found in [its repo](https://github.com/paulem/resxul).
 
 ## Maintaining a translation
 
-Subscribe to the changes in [Aya repo](https://github.com/7room/aya) to be aware of when the reference file changes. Pull the changes. Use git to view changes and make necessary changes to your translation files. Then make a pull request.
+Subscribe to the changes in [Aya repo](https://github.com/7room/aya) to be aware of when the reference file changes. Pull the changes. Use `git` to view changes and make necessary changes to your translation files. Then make a pull request.
